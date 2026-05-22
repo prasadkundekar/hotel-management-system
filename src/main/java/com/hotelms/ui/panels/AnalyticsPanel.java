@@ -78,7 +78,7 @@ public class AnalyticsPanel extends JPanel {
         // Stat cards
         JPanel cardsRow = new JPanel(new GridLayout(1, 4, ThemeManager.PADDING_MD, 0));
         cardsRow.setOpaque(false);
-        cardsRow.setPreferredSize(new Dimension(0, 100));
+        cardsRow.setPreferredSize(new Dimension(0, 110));
 
         totalBookingsCard = new StatCard("Total Bookings", "0", "All time", ThemeManager.ACCENT_PRIMARY, "📅");
         totalRevenueCard  = new StatCard("Today's Revenue", "₹0", "Revenue today", ThemeManager.ACCENT_SUCCESS, "💰");
@@ -95,8 +95,14 @@ public class AnalyticsPanel extends JPanel {
         // Charts area
         chartsPanel = new JPanel(new GridLayout(1, 2, ThemeManager.PADDING_MD, 0));
         chartsPanel.setOpaque(false);
+        chartsPanel.setPreferredSize(new Dimension(0, 420));
 
-        body.add(chartsPanel, BorderLayout.CENTER);
+        // Wrap chartsPanel so it only takes its preferred height and doesn't stretch to fill the viewport
+        JPanel chartsWrapper = new JPanel(new BorderLayout());
+        chartsWrapper.setOpaque(false);
+        chartsWrapper.add(chartsPanel, BorderLayout.NORTH);
+
+        body.add(chartsWrapper, BorderLayout.CENTER);
 
         mainContent.add(body, BorderLayout.CENTER);
 
@@ -181,6 +187,21 @@ public class AnalyticsPanel extends JPanel {
         renderer.setSeriesPaint(0, ThemeManager.ACCENT_PRIMARY);
         renderer.setMaximumBarWidth(0.06);
         chart.setPadding(new org.jfree.chart.ui.RectangleInsets(0, 0, 0, 0));
+
+        // Fix Y-axis scaling if data is empty (avoid 5E-9 scale)
+        boolean allZeros = true;
+        for (double[] entry : data.monthlyRevenue) {
+            if (entry[1] > 0) {
+                allZeros = false;
+                break;
+            }
+        }
+        org.jfree.chart.axis.NumberAxis rangeAxis = (org.jfree.chart.axis.NumberAxis) plot.getRangeAxis();
+        if (allZeros) {
+            rangeAxis.setRange(0, 1000); // Set a default scale so it doesn't show 5E-9
+        } else {
+            rangeAxis.setAutoRangeIncludesZero(true);
+        }
 
         ChartPanel chartPanel = new ChartPanel(chart);
         chartPanel.setBackground(ThemeManager.BG_CARD);
