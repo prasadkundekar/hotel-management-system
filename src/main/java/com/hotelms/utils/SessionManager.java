@@ -3,12 +3,6 @@ package com.hotelms.utils;
 import com.hotelms.model.User;
 import java.time.LocalDateTime;
 
-/**
- * SessionManager — Singleton that holds the currently logged-in user.
- * Think of this as the "who is using the app right now" context.
- *
- * Place at: src/main/java/com/hotelms/utils/SessionManager.java
- */
 public final class SessionManager {
 
     private static volatile SessionManager instance;

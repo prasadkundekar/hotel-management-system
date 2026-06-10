@@ -12,11 +12,6 @@ import com.hotelms.utils.SessionManager;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * BillingService — Invoice generation and payment recording.
- * GST calculations, discount logic, and payment status management.
- * Place at: src/main/java/com/hotelms/service/BillingService.java
- */
 public class BillingService {
 
     private final InvoiceDAO invoiceDAO;

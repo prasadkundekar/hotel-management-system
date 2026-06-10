@@ -10,35 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/**
- * SidebarPanel — The main left navigation sidebar.
- *
- * Design:
- *   ┌──────────────────┐
- *   │  🏨  HotelOS     │  ← Logo + app name
- *   │  Admin           │  ← Role badge
- *   ├──────────────────┤
- *   │  MAIN            │  ← Section header
- *   │  ⬛ Dashboard    │  ← Active item (highlighted)
- *   │  ⬜ Rooms        │
- *   │  ⬜ Bookings     │
- *   │  ⬜ Guests       │
- *   ├──────────────────┤
- *   │  OPERATIONS      │
- *   │  ⬜ Check-in/out │
- *   │  ⬜ Billing      │
- *   │  ⬜ Services     │
- *   ├──────────────────┤
- *   │  ADMIN           │
- *   │  ⬜ Analytics    │
- *   │  ⬜ Staff        │
- *   │  ⬜ Activity Log │
- *   ├──────────────────┤
- *   │  [Avatar] Name   │  ← User info + logout
- *   └──────────────────┘
- *
- * Place at: src/main/java/com/hotelms/ui/components/SidebarPanel.java
- */
 public class SidebarPanel extends JPanel {
 
     public static final String PAGE_DASHBOARD   = "DASHBOARD";
@@ -77,12 +48,10 @@ public class SidebarPanel extends JPanel {
         inner.setLayout(new BoxLayout(inner, BoxLayout.Y_AXIS));
         inner.setOpaque(false);
 
-        // ── Logo ──────────────────────────────────────────
         inner.add(buildLogo());
         inner.add(createSeparator());
         inner.add(Box.createVerticalStrut(6));
 
-        // ── Main section ──────────────────────────────────
         inner.add(sectionHeader("Main"));
         addNavItem(inner, PAGE_DASHBOARD,  "🏠", "Dashboard");
         addNavItem(inner, PAGE_ROOMS,      "🛏", "Room Management");
@@ -90,7 +59,6 @@ public class SidebarPanel extends JPanel {
         addNavItem(inner, PAGE_GUESTS,     "👥", "Guests");
         inner.add(Box.createVerticalStrut(6));
 
-        // ── Operations ────────────────────────────────────
         inner.add(createSeparator());
         inner.add(Box.createVerticalStrut(6));
         inner.add(sectionHeader("Operations"));
@@ -99,7 +67,6 @@ public class SidebarPanel extends JPanel {
         addNavItem(inner, PAGE_SERVICES,   "🍽",  "Room Services");
         inner.add(Box.createVerticalStrut(6));
 
-        // ── Admin (only visible to admins and receptionists) ─
         if (SessionManager.getInstance().isReceptionist()) {
             inner.add(createSeparator());
             inner.add(Box.createVerticalStrut(6));
@@ -113,7 +80,6 @@ public class SidebarPanel extends JPanel {
 
         inner.add(Box.createVerticalGlue());
 
-        // ── User footer ───────────────────────────────────
         inner.add(createSeparator());
         inner.add(buildUserFooter());
 
@@ -306,9 +272,7 @@ public class SidebarPanel extends JPanel {
         repaint();
     }
 
-    // ──────────────────────────────────────────────────────
     // NavItem — Clean left-aligned nav button
-    // ──────────────────────────────────────────────────────
     private class NavItem extends JPanel {
         final String page;
         private boolean active = false;

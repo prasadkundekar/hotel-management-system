@@ -15,11 +15,6 @@ import com.hotelms.config.AppConfig;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * BookingService — All booking business logic.
- * Handles: conflict detection, pricing, check-in/out transitions, cancellation.
- * Place at: src/main/java/com/hotelms/service/BookingService.java
- */
 public class BookingService {
 
     private final BookingDAO bookingDAO;

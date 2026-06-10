@@ -18,10 +18,6 @@ import javax.swing.table.TableRowSorter;
 import java.awt.*;
 import java.util.List;
 
-/**
- * GuestPanel — View, search, add, edit guests.
- * Place at: src/main/java/com/hotelms/ui/panels/GuestPanel.java
- */
 public class GuestPanel extends JPanel {
 
     private final MainFrame mainFrame;

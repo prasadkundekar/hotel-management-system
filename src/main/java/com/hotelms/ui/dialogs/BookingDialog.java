@@ -15,18 +15,6 @@ import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
-/**
- * BookingDialog — Full booking creation form.
- *
- * Features:
- *   - Guest selection dropdown
- *   - Date pickers for check-in/out
- *   - Available room list (filtered by dates)
- *   - Occupancy inputs
- *   - Auto-calculates total and shows it
- *
- * Place at: src/main/java/com/hotelms/ui/dialogs/BookingDialog.java
- */
 public class BookingDialog extends JDialog {
 
     private final BookingService bookingService;
@@ -340,7 +328,6 @@ public class BookingDialog extends JDialog {
 
     public boolean isSaved() { return saved; }
 
-    // ── Helper Types ──────────────────────────────────────
     private JPanel fieldPanel(String label) {
         JPanel p = new JPanel(new BorderLayout(0, 4));
         p.setOpaque(false);

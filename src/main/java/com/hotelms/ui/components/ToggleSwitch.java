@@ -6,13 +6,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.RoundRectangle2D;
 
-/**
- * ToggleSwitch — A beautiful animated toggle switch replacement for JCheckBox.
- * 
- * Usage:
- *   ToggleSwitch ts = new ToggleSwitch();
- *   ts.setSelected(true);
- */
 public class ToggleSwitch extends JPanel {
 
     private boolean selected = false;

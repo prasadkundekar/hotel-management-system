@@ -10,11 +10,6 @@ import com.hotelms.config.AppConfig;
 
 import java.util.Optional;
 
-/**
- * AuthService — Business logic for authentication.
- * Orchestrates DAO + security utilities.
- * Place at: src/main/java/com/hotelms/service/AuthService.java
- */
 public class AuthService {
 
     private final UserDAO userDAO;

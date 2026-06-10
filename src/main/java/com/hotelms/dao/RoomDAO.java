@@ -13,10 +13,6 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * RoomDAO — All SQL for the rooms table.
- * Place at: src/main/java/com/hotelms/dao/RoomDAO.java
- */
 public class RoomDAO {
 
     private static final Logger LOGGER = Logger.getLogger(RoomDAO.class.getName());
@@ -25,9 +21,7 @@ public class RoomDAO {
         "SELECT room_id, room_number, room_type, floor_number, price_per_night, " +
         "max_occupancy, bed_type, amenities, description, status, created_at FROM rooms ";
 
-    // ──────────────────────────────────────────────────────
     // READ
-    // ──────────────────────────────────────────────────────
 
     public List<Room> findAll() {
         List<Room> rooms = new ArrayList<>();
@@ -116,13 +110,7 @@ public class RoomDAO {
         return rooms;
     }
 
-    /**
-     * THE CRITICAL QUERY — finds rooms available for a specific date range.
-     * A room is available if it has NO overlapping confirmed/checked-in booking.
-     *
-     * Overlap condition: existing booking overlaps if:
-     *   existing.checkIn < newCheckOut  AND  existing.checkOut > newCheckIn
-     */
+    
     public List<Room> findAvailableRooms(LocalDate checkIn, LocalDate checkOut) {
         List<Room> rooms = new ArrayList<>();
         Connection conn = null;
@@ -250,9 +238,7 @@ public class RoomDAO {
         return rooms;
     }
 
-    // ──────────────────────────────────────────────────────
     // WRITE
-    // ──────────────────────────────────────────────────────
 
     public int insert(Room room) {
         Connection conn = null;
@@ -348,9 +334,7 @@ public class RoomDAO {
         }
     }
 
-    // ──────────────────────────────────────────────────────
     // Row Mapper
-    // ──────────────────────────────────────────────────────
     private Room mapRow(ResultSet rs) throws SQLException {
         Room r = new Room();
         r.setRoomId(rs.getInt("room_id"));

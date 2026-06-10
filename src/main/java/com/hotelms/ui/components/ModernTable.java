@@ -6,16 +6,6 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-/**
- * ModernTable — A pre-styled JTable with:
- * - Alternating row colors
- * - Hover highlight
- * - Centered numeric columns
- * - Hidden grid lines (custom border only)
- * - Proper row height
- *
- * Place at: src/main/java/com/hotelms/ui/components/ModernTable.java
- */
 public class ModernTable extends JTable {
 
     private int hoveredRow = -1;

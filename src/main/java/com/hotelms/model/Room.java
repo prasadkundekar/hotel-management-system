@@ -2,10 +2,6 @@ package com.hotelms.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Room — Represents a hotel room with all its properties.
- * Place at: src/main/java/com/hotelms/model/Room.java
- */
 public class Room {
 
     public enum RoomType {
@@ -62,9 +58,7 @@ public class Room {
         }
     }
 
-    // ──────────────────────────────────────────────────────
     // Fields
-    // ──────────────────────────────────────────────────────
     private int roomId;
     private String roomNumber;
     private RoomType roomType;
@@ -77,9 +71,7 @@ public class Room {
     private RoomStatus status;
     private LocalDateTime createdAt;
 
-    // ──────────────────────────────────────────────────────
     // Constructors
-    // ──────────────────────────────────────────────────────
     public Room() {}
 
     public Room(String roomNumber, RoomType roomType, int floor, double price) {
@@ -90,9 +82,7 @@ public class Room {
         this.status      = RoomStatus.AVAILABLE;
     }
 
-    // ──────────────────────────────────────────────────────
     // Getters & Setters
-    // ──────────────────────────────────────────────────────
     public int getRoomId()                        { return roomId; }
     public void setRoomId(int roomId)             { this.roomId = roomId; }
 
@@ -126,12 +116,10 @@ public class Room {
     public LocalDateTime getCreatedAt()           { return createdAt; }
     public void setCreatedAt(LocalDateTime c)     { this.createdAt = c; }
 
-    // ──────────────────────────────────────────────────────
     // Convenience
-    // ──────────────────────────────────────────────────────
     public boolean isAvailable() { return status == RoomStatus.AVAILABLE; }
 
-    /** Display label for table views: e.g., "201 — Deluxe (King)" */
+    
     public String getDisplayLabel() {
         return roomNumber + " — " + roomType.getDisplayName()
              + (bedType != null ? " (" + bedType.name() + ")" : "");

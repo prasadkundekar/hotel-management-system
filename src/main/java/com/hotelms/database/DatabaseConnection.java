@@ -10,21 +10,6 @@ import java.util.concurrent.BlockingQueue;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * DatabaseConnection — Thread-safe singleton connection pool manager.
- *
- * WHY a pool? Creating a new Connection for every DB call is expensive (~200ms).
- * We maintain a pool of reusable connections and hand them out on request.
- *
- * Usage:
- *   Connection conn = DatabaseConnection.getInstance().getConnection();
- *   // ... use conn ...
- *   DatabaseConnection.getInstance().releaseConnection(conn);
- *
- * ALWAYS release connections in a finally{} block to prevent pool exhaustion.
- *
- * Place at: src/main/java/com/hotelms/database/DatabaseConnection.java
- */
 public class DatabaseConnection {
 
     private static final Logger LOGGER = Logger.getLogger(DatabaseConnection.class.getName());
@@ -35,15 +20,13 @@ public class DatabaseConnection {
     // Volatile ensures the single instance is visible across threads (double-checked locking)
     private static volatile DatabaseConnection instance;
 
-    // ──────────────────────────────────────────────────────
     // Constructor — private, creates the pool on first use
-    // ──────────────────────────────────────────────────────
     private DatabaseConnection() {
         connectionPool = new ArrayBlockingQueue<>(AppConfig.DB_POOL_MAX);
         initializePool();
     }
 
-    /** Double-checked locking singleton — safe for multi-threaded Swing applications */
+    
     public static DatabaseConnection getInstance() {
         if (instance == null) {
             synchronized (DatabaseConnection.class) {
@@ -55,9 +38,7 @@ public class DatabaseConnection {
         return instance;
     }
 
-    // ──────────────────────────────────────────────────────
     // Pool Initialization
-    // ──────────────────────────────────────────────────────
     private void initializePool() {
         try {
             // Load the MySQL JDBC driver explicitly (required for some environments)
@@ -82,9 +63,7 @@ public class DatabaseConnection {
         return DriverManager.getConnection(AppConfig.DB_URL, AppConfig.DB_USER, AppConfig.DB_PASSWORD);
     }
 
-    // ──────────────────────────────────────────────────────
     // Public API
-    // ──────────────────────────────────────────────────────
 
     /**
      * Borrows a connection from the pool.
@@ -158,7 +137,7 @@ public class DatabaseConnection {
         }
     }
 
-    /** Drains and closes all pooled connections — call on application shutdown */
+    
     public void closeAllConnections() {
         connectionPool.forEach(conn -> {
             try {

@@ -7,18 +7,6 @@ import java.sql.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * DatabaseInitializer — Runs once at startup.
- *
- * Responsibilities:
- *  1. Create all tables if they don't exist (idempotent — safe to run repeatedly)
- *  2. Seed the default admin account if no users exist
- *  3. Create output directories on the filesystem
- *
- * This means you can run the app on a fresh DB and it self-configures.
- *
- * Place at: src/main/java/com/hotelms/database/DatabaseInitializer.java
- */
 public class DatabaseInitializer {
 
     private static final Logger LOGGER = Logger.getLogger(DatabaseInitializer.class.getName());
@@ -31,9 +19,7 @@ public class DatabaseInitializer {
         LOGGER.info("Database initialization complete.");
     }
 
-    // ──────────────────────────────────────────────────────
     // Table Creation (DDL)
-    // ──────────────────────────────────────────────────────
     private static void createTables() {
         Connection conn = null;
         try {
@@ -225,9 +211,7 @@ public class DatabaseInitializer {
         }
     }
 
-    // ──────────────────────────────────────────────────────
     // Seed Data
-    // ──────────────────────────────────────────────────────
     private static void seedDefaultAdmin() {
         Connection conn = null;
         try {
@@ -328,9 +312,7 @@ public class DatabaseInitializer {
         ps.close();
     }
 
-    // ──────────────────────────────────────────────────────
     // Filesystem Directories
-    // ──────────────────────────────────────────────────────
     private static void createFileDirectories() {
         String[] dirs = {
             AppConfig.PDF_OUTPUT_DIR,

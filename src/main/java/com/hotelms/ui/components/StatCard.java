@@ -6,14 +6,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.RoundRectangle2D;
 
-/**
- * StatCard — A metric card for the dashboard.
- * Shows: icon, title, value, and a colored trend/sub-label.
- *
- * Usage:
- *   StatCard card = new StatCard("Total Rooms", "48", "↑ 2 added this month",
- *                                ThemeManager.ACCENT_PRIMARY, "🏨");
- */
 public class StatCard extends JPanel {
 
     private final JLabel valueLabel;

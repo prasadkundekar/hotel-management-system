@@ -4,11 +4,6 @@ import javax.swing.*;
 import javax.swing.table.*;
 import java.awt.*;
 
-/**
- * StatusBadge — Renders a color-coded pill badge inside a table cell.
- * Used for Room Status, Booking Status, Payment Status columns.
- * Place at: src/main/java/com/hotelms/ui/components/StatusBadge.java
- */
 public class StatusBadge extends JPanel implements TableCellRenderer {
 
     private final JLabel textLabel;

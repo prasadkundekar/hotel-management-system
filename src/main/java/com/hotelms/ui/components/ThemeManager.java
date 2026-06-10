@@ -7,19 +7,9 @@ import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import javax.swing.*;
 import java.awt.*;
 
-/**
- * ThemeManager — Configures FlatLaf and defines the design system.
- *
- * ALL colors, fonts, and spacing values are defined here.
- * UI classes pull from here — never hardcode colors elsewhere.
- *
- * Place at: src/main/java/com/hotelms/ui/components/ThemeManager.java
- */
 public final class ThemeManager {
 
-    // ──────────────────────────────────────────────────────
     // Design Tokens — Dark Theme (Default)
-    // ──────────────────────────────────────────────────────
     public static final Color BG_PRIMARY       = new Color(0x1E1F22);
     public static final Color BG_SECONDARY     = new Color(0x2B2D30);
     public static final Color BG_TERTIARY      = new Color(0x3C3F41);
@@ -57,9 +47,7 @@ public final class ThemeManager {
         ACCENT_DANGER, ACCENT_INFO, new Color(0xC678DD)
     };
 
-    // ──────────────────────────────────────────────────────
     // Typography
-    // ──────────────────────────────────────────────────────
     public static final Font FONT_H1       = new Font("Segoe UI", Font.BOLD, 24);
     public static final Font FONT_H2       = new Font("Segoe UI", Font.BOLD, 18);
     public static final Font FONT_H3       = new Font("Segoe UI", Font.BOLD, 15);
@@ -69,9 +57,7 @@ public final class ThemeManager {
     public static final Font FONT_BOLD     = new Font("Segoe UI", Font.BOLD, 13);
     public static final Font FONT_MONO     = new Font("JetBrains Mono", Font.PLAIN, 12);
 
-    // ──────────────────────────────────────────────────────
     // Spacing & Sizing
-    // ──────────────────────────────────────────────────────
     public static final int PADDING_SM     = 8;
     public static final int PADDING_MD     = 14;
     public static final int PADDING_LG     = 20;
@@ -82,9 +68,7 @@ public final class ThemeManager {
 
     private ThemeManager() {}
 
-    // ──────────────────────────────────────────────────────
     // Initialization
-    // ──────────────────────────────────────────────────────
 
     /** Call this BEFORE creating any Swing component */
     public static void applyDarkTheme() {

@@ -9,10 +9,6 @@ import com.hotelms.utils.FormatUtils;
 import javax.swing.*;
 import java.awt.*;
 
-/**
- * PaymentDialog — Record payment against an invoice.
- * Place at: src/main/java/com/hotelms/ui/dialogs/PaymentDialog.java
- */
 public class PaymentDialog extends JDialog {
 
     private final BillingService billingService;

@@ -11,21 +11,6 @@ import java.awt.*;
 import java.awt.event.*;
 import java.awt.geom.RoundRectangle2D;
 
-/**
- * LoginFrame — The application entry point UI.
- *
- * Layout:
- *   LEFT PANEL (55%)              RIGHT PANEL (45%)
- *   ┌──────────────────────┐   ┌───────────────────┐
- *   │  Dark gradient bg    │   │  Login card        │
- *   │  Hotel icon + name   │   │  Avatar circle     │
- *   │  Tagline             │   │  Welcome text      │
- *   │  Feature list        │   │  Username field    │
- *   │  Version tag         │   │  Password field    │
- *   │                      │   │  Login button      │
- *   │                      │   │  Demo credentials  │
- *   └──────────────────────┘   └───────────────────┘
- */
 public class LoginFrame extends JFrame {
 
     private final AuthService authService;
@@ -48,9 +33,7 @@ public class LoginFrame extends JFrame {
         startFadeIn();
     }
 
-    // ──────────────────────────────────────────────────────
     // Frame Setup
-    // ──────────────────────────────────────────────────────
     private void initFrame() {
         setTitle(AppConfig.APP_NAME + " — Login");
         setSize(AppConfig.WINDOW_WIDTH, AppConfig.WINDOW_HEIGHT);
@@ -61,9 +44,7 @@ public class LoginFrame extends JFrame {
         getContentPane().setBackground(ThemeManager.BG_PRIMARY);
     }
 
-    // ──────────────────────────────────────────────────────
     // UI Construction
-    // ──────────────────────────────────────────────────────
     private void buildUI() {
         JPanel root = new JPanel(new GridLayout(1, 2));
         root.setBackground(ThemeManager.BG_PRIMARY);
@@ -74,7 +55,6 @@ public class LoginFrame extends JFrame {
         setContentPane(root);
     }
 
-    // ── Left decorative panel ──────────────────────────────
     private JPanel buildLeftPanel() {
         JPanel panel = new JPanel() {
             @Override
@@ -225,7 +205,6 @@ public class LoginFrame extends JFrame {
         return panel;
     }
 
-    // ── Right login card panel ─────────────────────────────
     private JPanel buildRightPanel() {
         JPanel wrapper = new JPanel(new GridBagLayout());
         wrapper.setBackground(ThemeManager.BG_PRIMARY);
@@ -475,9 +454,7 @@ public class LoginFrame extends JFrame {
         return lbl;
     }
 
-    // ──────────────────────────────────────────────────────
     // Login Logic
-    // ──────────────────────────────────────────────────────
     private void attemptLogin() {
         String username = usernameField.getText().trim();
         String password = new String(passwordField.getPassword());
@@ -561,7 +538,6 @@ public class LoginFrame extends JFrame {
         errorLabel.setText(" ");
     }
 
-    // ── Shake animation for wrong password ────────────────
     private void shakeComponent(JComponent comp) {
         final int[] count = {0};
         final int origX = comp.getLocation().x;
@@ -578,7 +554,6 @@ public class LoginFrame extends JFrame {
         shakeTimer.start();
     }
 
-    // ── Fade-in on open ───────────────────────────────────
     private void startFadeIn() {
         if (isTranslucencySupported()) {
             try { setOpacity(0f); } catch (Exception ignored) {}

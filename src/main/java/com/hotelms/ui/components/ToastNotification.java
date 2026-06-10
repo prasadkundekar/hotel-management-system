@@ -6,14 +6,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 
-/**
- * ToastNotification — A temporary non-blocking popup notification.
- *
- * Usage:
- *   ToastNotification.show(parentFrame, "Booking created successfully!", ToastNotification.Type.SUCCESS);
- *
- * Place at: src/main/java/com/hotelms/ui/components/ToastNotification.java
- */
 public class ToastNotification extends JWindow {
 
     public enum Type {

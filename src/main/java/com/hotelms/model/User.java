@@ -2,17 +2,9 @@ package com.hotelms.model;
 
 import java.time.LocalDateTime;
 
-/**
- * User — Represents a system staff account (Admin / Receptionist / Staff).
- * This is a pure POJO — no logic, only data + getters/setters.
- *
- * Place at: src/main/java/com/hotelms/model/User.java
- */
 public class User {
 
-    // ──────────────────────────────────────────────────────
     // Role Enum — defines permissions throughout the system
-    // ──────────────────────────────────────────────────────
     public enum Role {
         ADMIN {
             @Override public String getDisplayName() { return "Administrator"; }
@@ -47,9 +39,7 @@ public class User {
         }
     }
 
-    // ──────────────────────────────────────────────────────
     // Fields
-    // ──────────────────────────────────────────────────────
     private int userId;
     private String username;
     private String passwordHash; // BCrypt hash — never the raw password
@@ -61,9 +51,7 @@ public class User {
     private LocalDateTime lastLogin;
     private LocalDateTime createdAt;
 
-    // ──────────────────────────────────────────────────────
     // Constructors
-    // ──────────────────────────────────────────────────────
     public User() {}
 
     public User(String username, String fullName, String email, Role role) {
@@ -74,9 +62,7 @@ public class User {
         this.active   = true;
     }
 
-    // ──────────────────────────────────────────────────────
     // Getters & Setters
-    // ──────────────────────────────────────────────────────
     public int getUserId()                    { return userId; }
     public void setUserId(int userId)         { this.userId = userId; }
 
@@ -107,13 +93,11 @@ public class User {
     public LocalDateTime getCreatedAt()                  { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt)    { this.createdAt = createdAt; }
 
-    // ──────────────────────────────────────────────────────
     // Derived / Convenience
-    // ──────────────────────────────────────────────────────
     public boolean isAdmin()        { return role == Role.ADMIN; }
     public boolean isReceptionist() { return role == Role.RECEPTIONIST; }
 
-    /** Initials for the avatar badge — e.g. "Super Admin" → "SA" */
+    
     public String getInitials() {
         if (fullName == null || fullName.isBlank()) return "?";
         String[] parts = fullName.trim().split("\\s+");

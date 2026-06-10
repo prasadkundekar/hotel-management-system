@@ -7,11 +7,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-/**
- * FormatUtils — Centralised formatting helpers.
- * Keeps all display formatting consistent across the UI.
- * Place at: src/main/java/com/hotelms/utils/FormatUtils.java
- */
 public final class FormatUtils {
 
     private FormatUtils() {}

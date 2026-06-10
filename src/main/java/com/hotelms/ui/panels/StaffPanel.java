@@ -15,10 +15,6 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
-/**
- * StaffPanel — Admin-only panel for managing staff accounts.
- * Place at: src/main/java/com/hotelms/ui/panels/StaffPanel.java
- */
 public class StaffPanel extends JPanel {
 
     private final MainFrame mainFrame;

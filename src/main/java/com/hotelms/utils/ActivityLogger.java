@@ -7,13 +7,6 @@ import java.sql.PreparedStatement;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * ActivityLogger — Writes audit entries to the activity_logs table.
- * Call this after every significant user action (create booking, check-in, etc.)
- * This provides a full audit trail for compliance and debugging.
- *
- * Place at: src/main/java/com/hotelms/utils/ActivityLogger.java
- */
 public final class ActivityLogger {
 
     private static final Logger LOGGER = Logger.getLogger(ActivityLogger.class.getName());
@@ -62,7 +55,7 @@ public final class ActivityLogger {
         });
     }
 
-    /** Convenience — log without entity id */
+    
     public static void log(int userId, String action, String module) {
         log(userId, action, module, null, null);
     }

@@ -10,10 +10,6 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * GuestDAO — All SQL for the guests table.
- * Place at: src/main/java/com/hotelms/dao/GuestDAO.java
- */
 public class GuestDAO {
 
     private static final Logger LOGGER = Logger.getLogger(GuestDAO.class.getName());

@@ -24,17 +24,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
-/**
- * AnalyticsPanel — Charts and key metrics.
- *
- * Features:
- *   - Monthly revenue bar chart (current year)
- *   - Room type distribution pie chart
- *   - Occupancy rate display
- *   - Key metrics summary cards
- *
- * Place at: src/main/java/com/hotelms/ui/panels/AnalyticsPanel.java
- */
 public class AnalyticsPanel extends JPanel {
 
     private final MainFrame mainFrame;

@@ -2,11 +2,6 @@ package com.hotelms.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Payment — Records a single payment transaction against an Invoice.
- * An invoice can have multiple partial payments.
- * Place at: src/main/java/com/hotelms/model/Payment.java
- */
 public class Payment {
 
     public enum PaymentMethod {

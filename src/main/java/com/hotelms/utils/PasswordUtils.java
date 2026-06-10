@@ -3,16 +3,6 @@ package com.hotelms.utils;
 import org.mindrot.jbcrypt.BCrypt;
 import com.hotelms.config.AppConfig;
 
-/**
- * PasswordUtils — Secure password hashing and verification using BCrypt.
- *
- * WHY BCrypt?
- *  - Adaptive cost factor (slows down brute-force as hardware improves)
- *  - Automatically generates and embeds a cryptographic salt
- *  - Industry standard for Java applications (Spring Security uses it too)
- *
- * Place at: src/main/java/com/hotelms/utils/PasswordUtils.java
- */
 public final class PasswordUtils {
 
     private PasswordUtils() {}
@@ -31,14 +21,7 @@ public final class PasswordUtils {
         return BCrypt.hashpw(plainPassword, BCrypt.gensalt(AppConfig.BCRYPT_ROUNDS));
     }
 
-    /**
-     * Verifies a plain-text password against a stored BCrypt hash.
-     * Timing-safe — takes constant time regardless of match result.
-     *
-     * @param plainPassword  what the user typed
-     * @param hashedPassword the stored hash from the DB
-     * @return true if password matches
-     */
+    
     public static boolean verifyPassword(String plainPassword, String hashedPassword) {
         if (plainPassword == null || hashedPassword == null) return false;
         try {

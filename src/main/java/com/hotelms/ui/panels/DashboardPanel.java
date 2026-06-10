@@ -17,21 +17,6 @@ import java.awt.*;
 import java.util.List;
 import java.util.Map;
 
-/**
- * DashboardPanel — Overview of hotel operations.
- *
- * Layout:
- *   ┌──────┬──────┬──────┬──────┐
- *   │ Total│Occu- │Today │Check │   ← 4 StatCards
- *   │Rooms │pied  │Rev.  │Outs  │
- *   ├──────┴──────┴──────┴──────┤
- *   │  Room Occupancy Bar       │   ← visual occupancy bar
- *   ├───────────────┬───────────┤
- *   │Recent Bookings│Today CIs  │   ← tables
- *   └───────────────┴───────────┘
- *
- * Place at: src/main/java/com/hotelms/ui/panels/DashboardPanel.java
- */
 public class DashboardPanel extends JPanel {
 
     private final MainFrame mainFrame;
@@ -111,7 +96,6 @@ public class DashboardPanel extends JPanel {
         add(scroll, BorderLayout.CENTER);
     }
 
-    // ── Stat Cards ────────────────────────────────────────
     private JPanel buildStatCards() {
         JPanel row = new JPanel(new GridLayout(1, 4, ThemeManager.PADDING_MD, 0));
         row.setOpaque(false);
@@ -130,7 +114,6 @@ public class DashboardPanel extends JPanel {
         return row;
     }
 
-    // ── Occupancy Bar ─────────────────────────────────────
     private JPanel buildOccupancySection() {
         JPanel section = new JPanel(new BorderLayout(0, 8));
         section.setOpaque(false);
@@ -203,7 +186,6 @@ public class DashboardPanel extends JPanel {
         return dot;
     }
 
-    // ── Tables Section ────────────────────────────────────
     private JPanel buildTablesSection() {
         JPanel section = new JPanel(new GridLayout(1, 2, ThemeManager.PADDING_MD, 0));
         section.setOpaque(false);
@@ -258,7 +240,6 @@ public class DashboardPanel extends JPanel {
         return null;
     }
 
-    // ── Refresh ───────────────────────────────────────────
     public void refresh() {
         SwingWorker<DashboardData, Void> worker = new SwingWorker<>() {
             @Override
@@ -405,14 +386,12 @@ public class DashboardPanel extends JPanel {
         occupancyBar.repaint();
     }
 
-    // ── Auto-refresh ──────────────────────────────────────
     private void startAutoRefresh() {
         autoRefreshTimer = new Timer(60_000, e -> refresh()); // every 60 seconds
         autoRefreshTimer.setRepeats(true);
         autoRefreshTimer.start();
     }
 
-    // ── Data holder ───────────────────────────────────────
     private static class DashboardData {
         int totalRooms;
         int occupied;

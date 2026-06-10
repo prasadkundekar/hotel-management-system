@@ -9,10 +9,6 @@ import com.hotelms.utils.ValidationUtils;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * GuestService — Guest registration and management business logic.
- * Place at: src/main/java/com/hotelms/service/GuestService.java
- */
 public class GuestService {
 
     private final GuestDAO guestDAO;

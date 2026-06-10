@@ -9,13 +9,6 @@ import com.hotelms.utils.SessionManager;
 import javax.swing.*;
 import java.awt.*;
 
-/**
- * RoomDialog — Add/Edit room form dialog.
- *
- * Fields: Room Number, Room Type, Floor, Price, Max Occupancy, Bed Type, Amenities, Description, Status
- *
- * Place at: src/main/java/com/hotelms/ui/dialogs/RoomDialog.java
- */
 public class RoomDialog extends JDialog {
 
     private final RoomService roomService;

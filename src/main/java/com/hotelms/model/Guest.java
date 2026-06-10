@@ -4,10 +4,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
-/**
- * Guest — Hotel guest (customer) information.
- * Place at: src/main/java/com/hotelms/model/Guest.java
- */
 public class Guest {
 
     public enum IdProofType {

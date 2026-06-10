@@ -24,10 +24,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.util.List;
 
-/**
- * BillingPanel — View invoices, record payments, apply discounts, export PDF.
- * Place at: src/main/java/com/hotelms/ui/panels/BillingPanel.java
- */
 public class BillingPanel extends JPanel {
 
     private final MainFrame mainFrame;

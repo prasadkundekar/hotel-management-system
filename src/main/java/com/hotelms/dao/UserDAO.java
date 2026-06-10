@@ -11,11 +11,6 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * UserDAO — All SQL for the users table.
- * NO business logic here. Just CRUD + queries.
- * Place at: src/main/java/com/hotelms/dao/UserDAO.java
- */
 public class UserDAO {
 
     private static final Logger LOGGER = Logger.getLogger(UserDAO.class.getName());
@@ -24,9 +19,7 @@ public class UserDAO {
         "SELECT user_id, username, password_hash, full_name, email, phone, role, " +
         "is_active, last_login, created_at FROM users ";
 
-    // ──────────────────────────────────────────────────────
     // READ
-    // ──────────────────────────────────────────────────────
 
     public Optional<User> findByUsername(String username) {
         Connection conn = null;
@@ -149,9 +142,7 @@ public class UserDAO {
         return 0;
     }
 
-    // ──────────────────────────────────────────────────────
     // WRITE
-    // ──────────────────────────────────────────────────────
 
     public int insert(User user) {
         Connection conn = null;
@@ -258,9 +249,7 @@ public class UserDAO {
         }
     }
 
-    // ──────────────────────────────────────────────────────
     // Row Mapper
-    // ──────────────────────────────────────────────────────
     private User mapRow(ResultSet rs) throws SQLException {
         User u = new User();
         u.setUserId(rs.getInt("user_id"));

@@ -6,10 +6,6 @@ import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * AnimatedTransitionPanel — A container that smoothly slides between child panels.
- * Replaces standard CardLayout for a modern SaaS feel.
- */
 public class AnimatedTransitionPanel extends JPanel {
 
     private final Map<String, Component> components = new HashMap<>();

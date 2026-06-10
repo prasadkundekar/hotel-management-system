@@ -17,22 +17,6 @@ import javax.swing.table.TableRowSorter;
 import java.awt.*;
 import java.util.List;
 
-/**
- * RoomManagementPanel — CRUD for rooms with search and filters.
- *
- * Layout:
- *   ┌──────────────────────────────────────────┐
- *   │ Room Management            [+ Add Room]  │
- *   │ [Search...] [Status Filter ▾]            │
- *   ├──────────────────────────────────────────┤
- *   │  Room# │ Type │ Floor │ Price │ Status   │
- *   │  ...   │ ...  │ ...   │ ...   │ ...      │
- *   ├──────────────────────────────────────────┤
- *   │           [Edit]  [Delete]               │
- *   └──────────────────────────────────────────┘
- *
- * Place at: src/main/java/com/hotelms/ui/panels/RoomManagementPanel.java
- */
 public class RoomManagementPanel extends JPanel {
 
     private final MainFrame mainFrame;
@@ -119,7 +103,6 @@ public class RoomManagementPanel extends JPanel {
         add(bottomBar, BorderLayout.SOUTH);
     }
 
-    // ── Filter Logic ──────────────────────────────────────
     private void applyFilter() {
         String text = searchField.getText().trim().toLowerCase();
         String status = (String) statusFilter.getSelectedItem();
@@ -145,7 +128,6 @@ public class RoomManagementPanel extends JPanel {
         sorter.setRowFilter(filter);
     }
 
-    // ── Actions ───────────────────────────────────────────
     private void openAddRoom() {
         RoomDialog dialog = new RoomDialog(mainFrame, null);
         dialog.setVisible(true);
@@ -216,7 +198,6 @@ public class RoomManagementPanel extends JPanel {
         }
     }
 
-    // ── Refresh ───────────────────────────────────────────
     public void refresh() {
         SwingWorker<List<Room>, Void> worker = new SwingWorker<>() {
             @Override protected List<Room> doInBackground() {

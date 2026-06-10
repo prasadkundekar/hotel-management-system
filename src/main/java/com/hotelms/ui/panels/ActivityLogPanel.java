@@ -19,10 +19,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * ActivityLogPanel — Admin-only scrollable activity log table.
- * Place at: src/main/java/com/hotelms/ui/panels/ActivityLogPanel.java
- */
 public class ActivityLogPanel extends JPanel {
 
     private static final Logger LOGGER = Logger.getLogger(ActivityLogPanel.class.getName());

@@ -3,11 +3,6 @@ package com.hotelms.utils;
 import java.time.LocalDate;
 import java.util.regex.Pattern;
 
-/**
- * ValidationUtils — Input validation for forms.
- * Returns null on valid, error message string on invalid.
- * Place at: src/main/java/com/hotelms/utils/ValidationUtils.java
- */
 public final class ValidationUtils {
 
     private ValidationUtils() {}

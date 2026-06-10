@@ -9,10 +9,6 @@ import java.awt.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
-/**
- * GuestDialog — Add/Edit guest form.
- * Place at: src/main/java/com/hotelms/ui/dialogs/GuestDialog.java
- */
 public class GuestDialog extends JDialog {
 
     private final GuestService guestService;

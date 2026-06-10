@@ -2,10 +2,6 @@ package com.hotelms.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Invoice — Financial summary for a booking.
- * Place at: src/main/java/com/hotelms/model/Invoice.java
- */
 public class Invoice {
 
     public enum PaymentStatus {

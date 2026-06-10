@@ -9,10 +9,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * PaymentDAO — All SQL for the payments table.
- * Place at: src/main/java/com/hotelms/dao/PaymentDAO.java
- */
 public class PaymentDAO {
 
     private static final Logger LOGGER = Logger.getLogger(PaymentDAO.class.getName());

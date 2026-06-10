@@ -9,16 +9,6 @@ import javax.swing.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Main — Application entry point for HotelOS.
- *
- * Startup sequence:
- *   1. Apply FlatLaf dark theme (must happen before ANY Swing component)
- *   2. Initialize database (create tables, seed data if first run)
- *   3. Show LoginFrame on the Event Dispatch Thread
- *
- * Place at: src/main/java/com/hotelms/Main.java
- */
 public class Main {
 
     private static final Logger LOGGER = Logger.getLogger(Main.class.getName());

@@ -15,10 +15,6 @@ import javax.swing.table.TableRowSorter;
 import java.awt.*;
 import java.util.List;
 
-/**
- * CheckInOutPanel — Two-column view for today's check-ins and check-outs.
- * Place at: src/main/java/com/hotelms/ui/panels/CheckInOutPanel.java
- */
 public class CheckInOutPanel extends JPanel {
 
     private final MainFrame mainFrame;

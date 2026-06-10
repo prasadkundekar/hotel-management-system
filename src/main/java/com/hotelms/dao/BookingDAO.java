@@ -11,10 +11,6 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * BookingDAO — All SQL for the bookings table.
- * Place at: src/main/java/com/hotelms/dao/BookingDAO.java
- */
 public class BookingDAO {
 
     private static final Logger LOGGER = Logger.getLogger(BookingDAO.class.getName());
@@ -178,10 +174,7 @@ public class BookingDAO {
         return list;
     }
 
-    /**
-     * Conflict detection — returns true if the given room is already booked
-     * for any overlapping date range (excluding a specific bookingId for edits).
-     */
+    
     public boolean hasConflict(int roomId, LocalDate checkIn, LocalDate checkOut, int excludeBookingId) {
         Connection conn = null;
         try {
@@ -279,9 +272,7 @@ public class BookingDAO {
         return data;
     }
 
-    // ──────────────────────────────────────────────────────
     // WRITE
-    // ──────────────────────────────────────────────────────
 
     public int insert(Booking b) {
         Connection conn = null;
@@ -400,9 +391,7 @@ public class BookingDAO {
         }
     }
 
-    // ──────────────────────────────────────────────────────
     // Row Mapper
-    // ──────────────────────────────────────────────────────
     private Booking mapRow(ResultSet rs) throws SQLException {
         Booking b = new Booking();
         b.setBookingId(rs.getInt("booking_id"));

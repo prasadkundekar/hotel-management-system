@@ -11,10 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/**
- * RoomService — Business logic for room management.
- * Place at: src/main/java/com/hotelms/service/RoomService.java
- */
 public class RoomService {
 
     private final RoomDAO roomDAO;

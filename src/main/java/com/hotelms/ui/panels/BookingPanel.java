@@ -14,10 +14,6 @@ import javax.swing.table.TableRowSorter;
 import java.awt.*;
 import java.util.List;
 
-/**
- * BookingPanel — View/manage all bookings with status filter tabs.
- * Place at: src/main/java/com/hotelms/ui/panels/BookingPanel.java
- */
 public class BookingPanel extends JPanel {
 
     private final MainFrame mainFrame;

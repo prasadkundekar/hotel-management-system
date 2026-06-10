@@ -11,10 +11,6 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * InvoiceDAO — All SQL for invoices table.
- * Place at: src/main/java/com/hotelms/dao/InvoiceDAO.java
- */
 public class InvoiceDAO {
 
     private static final Logger LOGGER = Logger.getLogger(InvoiceDAO.class.getName());

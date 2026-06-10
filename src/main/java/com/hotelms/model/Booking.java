@@ -4,10 +4,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
-/**
- * Booking — Links a Guest to a Room for a date range.
- * Place at: src/main/java/com/hotelms/model/Booking.java
- */
 public class Booking {
 
     public enum BookingStatus {

@@ -3,12 +3,6 @@ package com.hotelms.ui.components;
 import javax.swing.*;
 import java.awt.*;
 
-/**
- * EmptyStatePanel — A beautifully designed placeholder when there is no data.
- * 
- * Usage:
- *   EmptyStatePanel empty = new EmptyStatePanel("📭", "No Bookings Found", "There are currently no bookings matching your criteria.");
- */
 public class EmptyStatePanel extends JPanel {
 
     public EmptyStatePanel(String emoji, String title, String subtitle) {

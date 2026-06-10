@@ -11,19 +11,6 @@ import com.hotelms.utils.SessionManager;
 import javax.swing.*;
 import java.awt.*;
 
-/**
- * MainFrame — The primary application window after login.
- *
- * Layout:
- *   ┌─────────────┬────────────────────────────────┐
- *   │             │                                │
- *   │  Sidebar    │    Content Area (CardLayout)   │
- *   │  (220px)    │    Swaps panels based on nav   │
- *   │             │                                │
- *   └─────────────┴────────────────────────────────┘
- *
- * Place at: src/main/java/com/hotelms/ui/MainFrame.java
- */
 public class MainFrame extends JFrame {
 
     private final AuthService authService;
@@ -54,9 +41,7 @@ public class MainFrame extends JFrame {
         showPanel(SidebarPanel.PAGE_DASHBOARD);
     }
 
-    // ──────────────────────────────────────────────────────
     // Frame Setup
-    // ──────────────────────────────────────────────────────
     private void initFrame() {
         setTitle(AppConfig.APP_NAME + " — " + AppConfig.HOTEL_NAME);
         setSize(AppConfig.WINDOW_WIDTH, AppConfig.WINDOW_HEIGHT);
@@ -99,9 +84,7 @@ public class MainFrame extends JFrame {
         setContentPane(root);
     }
 
-    // ──────────────────────────────────────────────────────
     // Panel Construction
-    // ──────────────────────────────────────────────────────
     private void buildPanels() {
         dashboardPanel   = new DashboardPanel(this);
         roomPanel        = new RoomManagementPanel(this);
@@ -133,9 +116,7 @@ public class MainFrame extends JFrame {
         contentPanel.add(servicesPlaceholder, SidebarPanel.PAGE_SERVICES);
     }
 
-    // ──────────────────────────────────────────────────────
     // Navigation
-    // ──────────────────────────────────────────────────────
     private void wireNavigation() {
         sidebar.setOnNavigate(page -> showPanel(page));
 
@@ -187,9 +168,7 @@ public class MainFrame extends JFrame {
         SwingUtilities.invokeLater(() -> dashboardPanel.refresh());
     }
 
-    // ──────────────────────────────────────────────────────
     // Toast Helpers — show notifications from anywhere
-    // ──────────────────────────────────────────────────────
     public void showToast(String message, ToastNotification.Type type) {
         ToastNotification.show(this, message, type);
     }
